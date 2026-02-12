@@ -1,21 +1,32 @@
-from deepface import DeepFace
-import torch
-os.environ["DEEPFACE_BACKEND"] = "torch"
 import os
+from deepface import DeepFace
 
 DATASET_PATH = r"D:\myProjectapp\datasets"
-TEST_IMG = r"D:\myProjectapp\test.jpg"
+TEST_IMAGE = r"D:\myProjectapp\test.jpg"
+MODEL_NAME = "ArcFace"
+DETECTOR = "retinaface"
 
-print(">>> Đang build model ArcFace...")
-DeepFace.build_model("ArcFace")
-print(">>> Model ArcFace đã load xong!")
 
-print(">>> Bắt đầu nhận diện...")
-result = DeepFace.find(
-    img_path=TEST_IMG,
-    db_path=DATASET_PATH,
-    model_name="ArcFace",
-    detector_backend="retinaface"
-)
-print(">>> Kết quả nhận diện:")
-print(result)
+def main():
+    if not os.path.exists(TEST_IMAGE):
+        raise FileNotFoundError(f"Không tìm thấy ảnh kiểm tra: {TEST_IMAGE}")
+    if not os.path.isdir(DATASET_PATH):
+        raise FileNotFoundError(f"Không tìm thấy thư mục dữ liệu: {DATASET_PATH}")
+
+    print(">>> Đang tải model ArcFace...")
+    model = DeepFace.build_model(MODEL_NAME)
+    print(">>> Model ArcFace đã sẵn sàng!")
+
+    print(">>> Bắt đầu nhận diện với ảnh test có sẵn...")
+    results = DeepFace.find(
+        img_path=TEST_IMAGE,
+        db_path=DATASET_PATH,
+        model_name=MODEL_NAME,
+        detector_backend=DETECTOR,
+    )
+    print(">>> Kết quả nhận diện:")
+    print(results)
+
+
+if __name__ == "__main__":
+    main()
